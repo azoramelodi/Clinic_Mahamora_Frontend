@@ -1,20 +1,11 @@
-// Base API Client Configuration
-// This is structured to connect to a future Laravel API easily.
+import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://api.mahamora-clinic.com/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
-export const apiClient = {
-  get: async (endpoint, options = {}) => {
-    // If we want real Axios later, we can swap this easily
-    console.log(`[API GET] Request to: ${API_BASE_URL}${endpoint}`);
-    // Simulate delay
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    return { data: [] };
+export const apiClient = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    "Content-Type": "application/json",
   },
-
-  post: async (endpoint, data, options = {}) => {
-    console.log(`[API POST] Request to: ${API_BASE_URL}${endpoint}`, data);
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    return { success: true, data };
-  }
-};
+});

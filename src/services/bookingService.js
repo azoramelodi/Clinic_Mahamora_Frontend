@@ -1,20 +1,38 @@
-import { apiClient } from './api';
+import { apiClient } from "./api";
 
 export const bookingService = {
+  // Menambahkan booking baru
   createBooking: async (bookingData) => {
-    // Simulating call to Laravel endpoint: POST /bookings
-    console.log('[bookingService] Submitting new appointment booking:', bookingData);
-    const response = await apiClient.post('/bookings', bookingData);
+    const response = await apiClient.post("/bookings", bookingData);
+
     return {
       success: true,
-      message: 'Booking successfully registered.',
-      data: response.data
+      message: "Booking berhasil terdaftar.",
+      data: response.data,
     };
   },
 
+  // Mengambil semua booking
   getBookings: async () => {
-    // GET /bookings
-    const response = await apiClient.get('/bookings');
+    const response = await apiClient.get("/bookings");
     return response.data;
-  }
+  },
+
+  // Mengambil booking berdasarkan ID
+  getBookingById: async (id) => {
+    const response = await apiClient.get(`/bookings/${id}`);
+    return response.data;
+  },
+
+  // Mengubah booking
+  updateBooking: async (id, bookingData) => {
+    const response = await apiClient.put(`/bookings/${id}`, bookingData);
+    return response.data;
+  },
+
+  // Menghapus booking
+  deleteBooking: async (id) => {
+    const response = await apiClient.delete(`/bookings/${id}`);
+    return response.data;
+  },
 };
